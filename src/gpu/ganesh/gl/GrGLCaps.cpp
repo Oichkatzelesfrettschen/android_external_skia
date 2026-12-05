@@ -4090,6 +4090,14 @@ void GrGLCaps::applyDriverCorrectnessWorkarounds(const GrGLContextInfo& ctxInfo,
     }
 #endif
 
+    // GrContextOptions::fUseDrawInsteadOfClear can turn the color workaround
+    // off for an SGX54x driver whose full-target glClear renders correctly;
+    // scissored color and stencil clears stay draws, since only full-target
+    // clears are measured on that hardware.
+    if (ctxInfo.renderer() == GrGLRenderer::kPowerVR54x) {
+        fPerformPartialClearsAsDraws = true;
+    }
+
     // A lot of GPUs have trouble with full screen clears (skbug.com/7195)
     if (ctxInfo.renderer() == GrGLRenderer::kAMDRadeonHD7xxx ||
         ctxInfo.renderer() == GrGLRenderer::kAMDRadeonR9M4xx) {
