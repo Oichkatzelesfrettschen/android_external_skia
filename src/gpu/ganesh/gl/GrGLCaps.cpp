@@ -4088,15 +4088,14 @@ void GrGLCaps::applyDriverCorrectnessWorkarounds(const GrGLContextInfo& ctxInfo,
         (ctxInfo.renderer() == GrGLRenderer::kAdreno3xx && !ctxInfo.isOverCommandBuffer())) {
         fPerformColorClearsAsDraws = true;
     }
-#endif
-
-    // GrContextOptions::fUseDrawInsteadOfClear can turn the color workaround
-    // off for an SGX54x driver whose full-target glClear renders correctly;
-    // scissored color and stencil clears stay draws, since only full-target
-    // clears are measured on that hardware.
+    // GrContextOptions::fUseDrawInsteadOfClear=kNo turns the color workaround
+    // off; on SGX54x a clear that keeps an enabled scissor still draws.
+    // Measured on Android SGX540 for full-target clears only; scissored
+    // native clears are untested there.
     if (ctxInfo.renderer() == GrGLRenderer::kPowerVR54x) {
         fPerformPartialClearsAsDraws = true;
     }
+#endif
 
     // A lot of GPUs have trouble with full screen clears (skbug.com/7195)
     if (ctxInfo.renderer() == GrGLRenderer::kAMDRadeonHD7xxx ||
