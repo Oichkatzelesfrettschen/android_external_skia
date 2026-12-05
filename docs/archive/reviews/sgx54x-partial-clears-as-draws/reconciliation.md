@@ -10,3 +10,6 @@ Head under review: 718c8055908d. Reviewer: codex (gpt-daybreak-blue-latest, high
 | 4 | Gain attribution exceeds the measurement | Fixed in the PR body: "consistent with", per-clear-type count not taken | |
 | 5 | No caps-state regression test | Boundary: ClearTest and SkQP not run on this tree; marked not run | |
 | 6 | Apple A4-A6 mipmap conjecture | Boundary: upstream topic, hypothesis | |
+| 7 | The 718c805 body says "without the option nothing changes", false for iOS at that commit | Boundary: the commit is pushed; 98d83a7 makes it true | git log |
+
+Device measurements ran at 718c805; 98d83a7 differs only inside SK_BUILD_FOR_IOS and was built (job 766), not run on the device. Advisor: dispositions accepted.
